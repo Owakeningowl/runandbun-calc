@@ -243,11 +243,43 @@
 		$('#opp-box .sb-pok').each(function () { $(this).toggleClass('sb-active', this.getAttribute('data-id') === p2); });
 	}
 
+	/* ---------- links to the trainer sheet and the dex ---------- */
+
+	var SITE = 'https://owakeningowl.github.io/runandbun-sheet-and-calc/';
+
+	// A forme without its own dex page opens the plain one.
+	function dexPage(species) {
+		var dex = window.RNB_DEX || {};
+		return [species, species.replace(/-[^-]*$/, ''), species.split('-')[0]].map(function (s) {
+			return s.replace('\u2640', 'f').replace('\u2642', 'm').replace('\u00e9', 'e').toLowerCase().replace(/[^a-z0-9]+/g, '');
+		}).filter(function (s) { return dex[s]; })[0];
+	}
+	function paintLinks() {
+		['p1', 'p2'].forEach(function (side) {
+			var page = dexPage(splitId($('#' + side + ' input.set-selector').val() || '').species);
+			$('#' + side + ' .sb-dex').attr('href', page ? SITE + 'dex/index.html#pokemon/' + page : null).prop('hidden', !page);
+		});
+		var team = TEAMS[currentTeam], place = team && (window.RNB_DOC || {})[team.name];
+		$('#sb-doc').attr('href', place ? SITE + place : null).prop('hidden', !place);
+	}
+
+	// #fight=Species (Trainer, Place) opens that fight: the trainer names on the sheet use it.
+	function openFight() {
+		var asked = /^#fight=(.+)$/.exec(location.hash || window.RNB_ASKED || ''), id = '';
+		window.RNB_ASKED = '';
+		try { id = asked ? decodeURIComponent(asked[1]) : ''; } catch (e) {}
+		if (id in teamOf) loadSet('p2', id);
+	}
+	window.addEventListener('hashchange', openFight);
+
 	$('#p2 input.set-selector').change(renderOpponent);
+	$('#p1, #p2').find('input.set-selector').change(paintLinks);
 	$('#p1 input.set-selector').change(markActive);
 
 	$(function () {
 		renderBox();
 		renderOpponent();
+		openFight();
+		paintLinks();
 	});
 })();

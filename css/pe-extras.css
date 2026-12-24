@@ -246,3 +246,10 @@ html { background: #fff; } html.pe-dark, html.pe-dark body { background: #121212
 .sb-save-button[hidden], .sb-sync button[hidden], .sb-sync[hidden] { display: none; }
 .sb-save-status { font-weight: 700; }
 .sb-save-status.sb-save-bad { color: #e0564a; }
+
+/* links to the trainer sheet and the dex */
+.sb-dex, .sb-doc { font-size: 0.85em; }
+.sb-dex { margin-left: 8px; white-space: nowrap; }
+.sb-doc { display: inline-block; margin-bottom: 6px; }
+.sb-dex[hidden], .sb-doc[hidden] { display: none; }
+html.pe-dark .sb-dex, html.pe-dark .sb-doc { color: #8fb4ff; }
