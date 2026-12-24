@@ -35,6 +35,15 @@
     cursor: pointer;
     image-rendering: pixelated;
 }
+/* the opposing team a little smaller than the boxes */
+#sb-opp {
+    grid-template-columns: repeat(auto-fill, 54px);
+    min-height: 54px;
+}
+#sb-opp .sb-pok {
+    width: 54px;
+    height: 54px;
+}
 .sb-pok:hover {
     outline: 2px solid #1abc9c;
     outline-offset: -2px;
