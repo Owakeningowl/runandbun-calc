@@ -70,7 +70,7 @@
 		if (!species || species >= IDS.species.length || !IDS.species[species]) return null;
 		var ivw = ss[3][1], slot = ss[3][2] >>> 29 & 3, hidden = ss[0][2] >>> 16 & 0x1F;
 		if (d[o + 19] >> 2 & 1) return null;                              // an egg (the flag byte the Lua exporter reads)
-		var ivs = [ivw & 31, ivw >>> 5 & 31, ivw >>> 10 & 31, ivw >>> 15 & 31, ivw >>> 20 & 31, ivw >>> 25 & 31]; // HP Atk Def Spe SpA SpD
+		var ivs = [1, 6, 11, 16, 21, 26].map(function (n) { return ivw >>> n & 31; }); // HP Atk Def Spe SpA SpD; Run & Bun keeps them one bit higher than Emerald
 		var evs = [ss[2][0] & 255, ss[2][0] >>> 8 & 255, ss[2][0] >>> 16 & 255, ss[2][0] >>> 24, ss[2][1] & 255, ss[2][1] >>> 8 & 255];
 		var ability = IDS.abilities[species * 3 + slot];
 		if (!ability || ability === 'None') ability = IDS.abilities[species * 3];
